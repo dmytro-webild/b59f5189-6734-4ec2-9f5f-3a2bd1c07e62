@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import LanguageSelector from "@/i18n/LanguageSelector";
 
 type NavItem = { name: string; href: string };
 
@@ -79,6 +80,9 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
           </div>
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
+            <div className="hidden lg:inline-block">
+              <LanguageSelector className="h-[2.25rem] cursor-pointer border border-border bg-card text-[length:var(--text-label)] text-card-foreground transition-colors duration-300 hover:bg-background" />
+            </div>
             {cta && (
               <a href={cta.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
                 {cta.text}
@@ -140,11 +144,19 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
                     </motion.a>
                   ))}
                 </div>
-                {cta && (
-                  <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start lg:hidden">
-                    {cta.text}
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center justify-between gap-[0.75rem] lg:hidden">
+                  {cta && (
+                    <a href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start">
+                      {cta.text}
+                    </a>
+                  )}
+                  <div className="ml-auto">
+                    <LanguageSelector
+                      up
+                      className="h-[2.25rem] cursor-pointer border border-border bg-background text-[length:var(--text-label)] text-foreground transition-colors duration-300 hover:bg-card"
+                    />
+                  </div>
+                </div>
               </div>
             </motion.div>
           )}
